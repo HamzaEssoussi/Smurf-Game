@@ -1,0 +1,55 @@
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace SmurfGameUI.Entities
+{
+    /// <summary>
+    /// Représente un Schtroumpf jouable.
+    /// Hérite de Creature (TPH → colonne discriminateur "Smurf").
+    /// </summary>
+    public class Smurf : Creature
+    {
+        /// <summary>Rôle du schtroumpf (ex : Cuisinier, Malin, Schtroumpfette).</summary>
+        [Required(ErrorMessage = "Le rôle est obligatoire.")]
+        [StringLength(30, ErrorMessage = "Le rôle ne peut pas dépasser 30 caractères.")]
+        public string Role { get; set; } = "Schtroumpf";
+
+        /// <summary>Niveau du schtroumpf (1 à 100).</summary>
+        [Range(1, 100, ErrorMessage = "Le niveau doit être compris entre 1 et 100.")]
+        public int Level { get; set; } = 1;
+
+        /// <summary>Nombre de feuilles de salsepareille collectées (score).</summary>
+        [Range(0, int.MaxValue, ErrorMessage = "Le score ne peut pas être négatif.")]
+        public int SarsaparillaCollected { get; set; } = 0;
+
+        /// <summary>Chemin vers le sprite UI (non persisté en base).</summary>
+            public string SpritePath { get; set; } = string.Empty;
+
+            /// <summary>Indique si le schtroumpf suit son chemin prédéfini.</summary>
+            public bool IsOnPath { get; set; } = true;
+
+            /// <summary>Position X du prochain point du chemin.</summary>
+            [Range(0, 10000, ErrorMessage = "PathX doit être compris entre 0 et 10000.")]
+            public int PathX { get; set; } = 0;
+
+            /// <summary>Position Y du prochain point du chemin.</summary>
+            [Range(0, 10000, ErrorMessage = "PathY doit être compris entre 0 et 10000.")]
+            public int PathY { get; set; } = 0;
+
+            /// <summary>Indice actuel dans la séquence de chemin.</summary>
+            [Range(0, int.MaxValue, ErrorMessage = "PathIndex ne peut pas être négatif.")]
+            public int PathIndex { get; set; } = 0;
+
+            public Smurf() { }
+
+        public Smurf(string name, string role, int x, int y, int health, string spritePath = "")
+        {
+            Name       = name;
+            Role       = role;
+            X          = x;
+            Y          = y;
+            Health     = health;
+            MaxHealth  = health;
+            SpritePath = spritePath;
+        }
+    }
+}
